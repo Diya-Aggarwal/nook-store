@@ -1,0 +1,27 @@
+{
+  "name": "nook-store",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:server:dev\" \"npm:client\"",
+    "client": "vite",
+    "server": "node --env-file-if-exists=.env server/index.js",
+    "server:dev": "node --watch --env-file-if-exists=.env server/index.js",
+    "build": "vite build",
+    "start": "npm run build && node --env-file-if-exists=.env server/index.js",
+    "preview": "vite preview",
+    "seed": "node --env-file-if-exists=.env server/seed-cli.js"
+  },
+  "dependencies": {
+    "htm": "^3.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "concurrently": "^9.1.0"
+  }
+}
